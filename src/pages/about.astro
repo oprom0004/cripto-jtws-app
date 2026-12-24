@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+<BaseLayout
+  title={`Sobre nosotros — Equipo Editorial y Metodología`}
+  description={`Conoce la misión y el estándar de verificación editorial de ${SITE.brandName}: guías independientes en español sobre Bitcoin, USDT, seguridad Web3 y exchanges.`}
+  canonicalPath="/about/"
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <nav class="text-xs text-slate-500 mb-4">
+      <a href="/" class="hover:text-blue-700">Inicio</a>
+      <span class="mx-1.5">/</span>
+      <span class="text-slate-800 font-medium">Sobre nosotros</span>
+    </nav>
+
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+      Sobre {SITE.brandName}
+    </h1>
+    <p class="mt-4 text-base text-slate-600 leading-relaxed">
+      {SITE.brandName} es una comunidad editorial independiente en español creada para ayudar a usuarios de Latinoamérica y España a comprender Bitcoin, stablecoins USDT, pagos internacionales, seguridad Web3 y comisiones reales de exchanges sin ruido ni promesas irreales.
+    </p>
+
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+        <div class="text-xs font-bold uppercase tracking-wider text-blue-700">01 · Verificación</div>
+        <h2 class="mt-2 text-base font-bold text-slate-900">Datos con fecha de revisión</h2>
+        <p class="mt-1.5 text-sm text-slate-600">Cada guía incluye fecha de última comprobación de tarifas, redes USDT y pasos oficiales.</p>
+      </div>
+      <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+        <div class="text-xs font-bold uppercase tracking-wider text-blue-700">02 · Seguridad primero</div>
+        <h2 class="mt-2 text-base font-bold text-slate-900">Enfoque anti-estafas</h2>
+        <p class="mt-1.5 text-sm text-slate-600">Priorizamos verificación de dominios oficiales, protección 2FA/Passkey y prevención de apps falsas.</p>
+      </div>
+      <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+        <div class="text-xs font-bold uppercase tracking-wider text-blue-700">03 · Transparencia</div>
+        <h2 class="mt-2 text-base font-bold text-slate-900">Divulgación de afiliados</h2>
+        <p class="mt-1.5 text-sm text-slate-600">Algunos enlaces (como OKX con código {SITE.okxReferralCode}) otorgan descuentos de comisión al lector y financian nuestras herramientas gratuitas.</p>
+      </div>
+    </div>
+
+    <div class="mt-10 p-6 rounded-2xl bg-white border border-slate-200">
+      <h2 class="text-lg font-bold text-slate-900">Equipo Editorial ({SITE.brandName} Team)</h2>
+      <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+        Nuestro equipo editorial revisa periódicamente las tablas de tarifas Spot/Futuros, las rutas oficiales de descarga de aplicaciones móviles y los métodos de fondeo P2P en México (SPEI), Argentina (CBU/MercadoPago), Colombia (Nequi/Bancolombia) y Europa (SEPA).
+      </p>
+      <p class="mt-3 text-xs text-slate-500">
+        Descargo de responsabilidad: Ningún contenido publicado en {SITE.brandName} constituye asesoría financiera, fiscal ni recomendación de inversión.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

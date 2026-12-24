@@ -1,0 +1,148 @@
+---
+import { SITE, CATEGORIES } from '../config/site';
+const currentPath = Astro.url.pathname;
+---
+<header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Brand Logo -->
+      <a href="/" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm group-hover:bg-blue-700 group-hover:text-white transition-colors">
+          CV
+        </div>
+        <div class="flex flex-col">
+          <span class="text-base font-bold text-slate-900 leading-tight">{SITE.domainDisplay}</span>
+          <span class="text-[11px] text-slate-500 leading-tight hidden sm:inline">{SITE.tagline}</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Navegación principal">
+        <a
+          href="/"
+          class:list={[
+            'px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+            currentPath === '/' ? 'text-blue-700 bg-blue-50' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100',
+          ]}
+        >
+          Inicio
+        </a>
+
+        <!-- Guías Dropdown -->
+        <div class="relative group">
+          <button
+            type="button"
+            class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 inline-flex items-center gap-1 transition-colors"
+          >
+            Guías
+            <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 w-72">
+            <div class="bg-white rounded-xl border border-slate-200 shadow-lg p-2 space-y-1">
+              {CATEGORIES.map((cat) => (
+                <a
+                  href={`/${cat.slug}/`}
+                  class="block px-3 py-2.5 rounded-lg hover:bg-slate-50 transition-colors"
+                >
+                  <div class="text-sm font-semibold text-slate-900">{cat.name}</div>
+                  <div class="text-xs text-slate-500 mt-0.5 line-clamp-1">{cat.shortDesc}</div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <a
+          href="/calculadoras/"
+          class:list={[
+            'px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+            currentPath.startsWith('/calculadoras') ? 'text-blue-700 bg-blue-50' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100',
+          ]}
+        >
+          Calculadoras
+        </a>
+
+        <a
+          href="/articulos/"
+          class:list={[
+            'px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+            currentPath === '/articulos/' ? 'text-blue-700 bg-blue-50' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100',
+          ]}
+        >
+          Artículos
+        </a>
+
+        <a
+          href="/about/"
+          class:list={[
+            'px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+            currentPath === '/about/' ? 'text-blue-700 bg-blue-50' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100',
+          ]}
+        >
+          Sobre nosotros
+        </a>
+      </nav>
+
+      <!-- Right Action -->
+      <div class="flex items-center gap-2">
+        <a
+          href={SITE.okxReferralUrl}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          data-track-cta="header-okx"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition-colors shadow-sm"
+        >
+          <span>OKX -20% Comisiones</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"
+          aria-label="Abrir menú"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Nav -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+    <a href="/" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50">Inicio</a>
+    <a href="/calculadoras/" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50">Calculadoras Prácticas</a>
+    <a href="/articulos/" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50">Todos los Artículos</a>
+    <div class="pt-1 pb-1 border-t border-slate-100">
+      <div class="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Guías por tema</div>
+      {CATEGORIES.map((cat) => (
+        <a href={`/${cat.slug}/`} class="block px-3 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-50">{cat.name}</a>
+      ))}
+    </div>
+    <a href="/about/" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50">Sobre nosotros</a>
+    <a
+      href={SITE.okxReferralUrl}
+      target="_blank"
+      rel="noopener noreferrer nofollow"
+      data-track-cta="mobile-menu-okx"
+      class="block text-center mt-2 px-3 py-2.5 rounded-lg bg-slate-900 text-white text-sm font-semibold"
+    >
+      Abrir cuenta OKX ({SITE.okxRebateLabel})
+    </a>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('mobile-menu-btn');
+    var menu = document.getElementById('mobile-menu');
+    if (btn && menu) {
+      btn.addEventListener('click', function () {
+        menu.classList.toggle('hidden');
+      });
+    }
+  })();
+</script>

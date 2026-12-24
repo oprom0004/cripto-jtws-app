@@ -1,0 +1,59 @@
+---
+import { SITE, CATEGORIES } from '../config/site';
+---
+<footer class="bg-slate-50 border-t border-slate-200 mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="md:col-span-2">
+        <a href="/" class="inline-flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center font-extrabold text-xs">
+            CV
+          </div>
+          <span class="text-base font-bold text-slate-900">{SITE.domainDisplay}</span>
+        </a>
+        <p class="mt-3 text-sm text-slate-600 max-w-md leading-relaxed">
+          Plataforma educativa independiente en español dedicada a explicar Bitcoin, stablecoins USDT, pagos digitales, seguridad Web3 y comparativas verificadas de exchanges.
+        </p>
+        <p class="mt-3 text-xs text-slate-500">
+          Aviso: El contenido es estrictamente educativo e informativo y no constituye asesoramiento financiero. Los activos digitales conllevan volatilidad y riesgo.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-900 mb-3">Rutas de Aprendizaje</h3>
+        <ul class="space-y-2 text-sm text-slate-600">
+          {CATEGORIES.map((cat) => (
+            <li>
+              <a href={`/${cat.slug}/`} class="hover:text-blue-700 transition-colors">{cat.name}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-900 mb-3">Herramientas y Comunidad</h3>
+        <ul class="space-y-2 text-sm text-slate-600">
+          <li><a href="/calculadoras/" class="hover:text-blue-700 transition-colors">Calculadoras Crypto (DCA / Posición / Liquidación)</a></li>
+          <li><a href="/articulos/" class="hover:text-blue-700 transition-colors">Biblioteca de Artículos</a></li>
+          <li><a href="/about/" class="hover:text-blue-700 transition-colors">Sobre nosotros y Metodología</a></li>
+          <li>
+            <a
+              href={SITE.okxReferralUrl}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              data-track-cta="footer-okx"
+              class="hover:text-blue-700 transition-colors"
+            >
+              Registro OKX (Código {SITE.okxReferralCode})
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>© 2026 {SITE.brandName} · Comunidad de Aprendizaje Crypto en Español.</div>
+      <div>Última verificación editorial: {SITE.updatedDate}</div>
+    </div>
+  </div>
+</footer>

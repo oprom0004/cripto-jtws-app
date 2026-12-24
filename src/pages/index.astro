@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, CATEGORIES } from '../config/site';
+import { ARTICLES, getFeaturedArticles } from '../data/articles';
+
+const featured = getFeaturedArticles();
+const recent = ARTICLES.slice(0, 6);
+
+const catNameMap = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.name]));
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.brandName,
+  url: SITE.siteUrl,
+  inLanguage: 'es',
+  description: SITE.description,
+};
+---
+<BaseLayout
+  title={`${SITE.brandName} - ${SITE.tagline}`}
+  description={SITE.description}
+  canonicalPath="/"
+  jsonLd={orgSchema}
+>
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-b from-slate-50 to-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/70 text-blue-700 text-xs font-semibold mb-5">
+          <span>Guías verificadas 2026</span>
+          <span class="text-blue-300">•</span>
+          <span>Español (LatAm y España)</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
+          Tu <span class="text-blue-700">primera parada</span> en el mundo de los activos on-chain
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed">
+          Aprende desde cero a comprar Bitcoin y USDT con moneda local, pagar servicios online con comisiones mínimas, proteger tus cuentas Web3 y comparar exchanges con datos verificados.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href="/principiantes/"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-sm font-semibold transition-colors shadow-sm"
+          >
+            <span>Empezar ruta de aprendizaje</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/calculadoras/"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-sm font-semibold transition-colors"
+          >
+            <span>Abrir calculadoras gratuitas</span>
+          </a>
+        </div>
+        <!-- Quick Topic Pills -->
+        <div class="mt-7 flex flex-wrap gap-2">
+          {CATEGORIES.map((c) => (
+            <a
+              href={`/${c.slug}/`}
+              class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-700 text-xs font-medium text-slate-600 transition-colors"
+            >
+              {c.name}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Ruta de Aprendizaje (4 Stages) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="flex items-end justify-between gap-4 mb-7">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">Ruta de Aprendizaje</h2>
+        <p class="text-sm text-slate-600 mt-1">Cuatro bloques ordenados para dominar compras locales, pagos USDT y seguridad real.</p>
+      </div>
+      <a href="/articulos/" class="hidden sm:inline-block text-sm font-semibold text-blue-700 hover:underline">
+        Ver biblioteca completa →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {CATEGORIES.slice(0, 4).map((cat) => (
+        <a
+          href={`/${cat.slug}/`}
+          class="group block p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 hover:shadow-md transition-all"
+        >
+          <div class="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-blue-600 group-hover:text-white text-slate-700 font-bold text-sm flex items-center justify-center transition-colors">
+            {cat.icon}
+          </div>
+          <h3 class="mt-4 text-base font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
+            {cat.name}
+          </h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">{cat.shortDesc}</p>
+          <div class="mt-4 text-xs font-semibold text-blue-700">Explorar guía →</div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 2. Las cuatro guías más buscadas -->
+  <section class="bg-slate-50 border-y border-slate-200/80 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-7">
+        <h2 class="text-2xl font-bold text-slate-900">Las cuatro guías más buscadas</h2>
+        <p class="text-sm text-slate-600 mt-1">Tutoriales verificados paso a paso con tablas reales de comisiones y prevención de estafas.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {featured.map((art) => (
+          <a
+            href={`/${art.slug}/`}
+            class="group flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 hover:shadow-md transition-all"
+          >
+            <div>
+              <div class="flex items-center gap-2 text-xs">
+                <span class="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 font-semibold">
+                  {catNameMap[art.category] || art.category}
+                </span>
+                <span class="text-slate-400">Verificado {art.verifiedAt}</span>
+              </div>
+              <h3 class="mt-3 text-lg font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
+                {art.title}
+              </h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed line-clamp-2">{art.description}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span>Lectura: {art.readingMinutes} min</span>
+              <span class="font-semibold text-blue-700 group-hover:translate-x-0.5 transition-transform">Leer guía →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Herramientas Prácticas (Calculators) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="flex items-end justify-between gap-4 mb-7">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">Herramientas Prácticas</h2>
+        <p class="text-sm text-slate-600 mt-1">Calculadoras gratuitas en tiempo real — sin registro, 100% en tu navegador.</p>
+      </div>
+      <a href="/calculadoras/" class="text-sm font-semibold text-blue-700 hover:underline">
+        Abrir todas →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <a href="/calculadoras/#dca" class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-amber-400 hover:shadow-sm transition-all">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-600">Inversión</div>
+        <h3 class="mt-2 text-base font-bold text-slate-900">Calculadora DCA</h3>
+        <p class="mt-1.5 text-sm text-slate-600">Simula aportes semanales o mensuales en Bitcoin y estima precio promedio y retorno.</p>
+      </a>
+      <a href="/calculadoras/#position" class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 hover:shadow-sm transition-all">
+        <div class="text-xs font-bold uppercase tracking-wider text-blue-600">Gestión de Riesgo</div>
+        <h3 class="mt-2 text-base font-bold text-slate-900">Tamaño de Posición</h3>
+        <p class="mt-1.5 text-sm text-slate-600">Calcula el monto exacto a invertir según tu capital, porcentaje de riesgo y stop-loss.</p>
+      </a>
+      <a href="/calculadoras/#liquidation" class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-slate-400 hover:shadow-sm transition-all">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-600">Futuros</div>
+        <h3 class="mt-2 text-base font-bold text-slate-900">Precio de Liquidación</h3>
+        <p class="mt-1.5 text-sm text-slate-600">Estima el nivel de liquidación en contratos Long o Short antes de abrir margen.</p>
+      </a>
+      <a href="/calculadoras/#fees" class="p-5 rounded-2xl bg-slate-900 text-white border border-slate-800 hover:bg-slate-800 transition-all">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Ahorro Real</div>
+        <h3 class="mt-2 text-base font-bold text-white">Comisiones y -20% OKX</h3>
+        <p class="mt-1.5 text-sm text-slate-300">Calcula cuánto ahorras al año activando el 20% de reembolso con el código {SITE.okxReferralCode}.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. Artículos Recientes -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+    <div class="flex items-end justify-between gap-4 mb-7">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">Artículos recientes</h2>
+        <p class="text-sm text-slate-600 mt-1">Actualizados con datos y comisiones comprobadas en 2026.</p>
+      </div>
+      <a href="/articulos/" class="text-sm font-semibold text-blue-700 hover:underline">
+        Ver los {ARTICLES.length} artículos →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {recent.map((art) => (
+        <a
+          href={`/${art.slug}/`}
+          class="group flex flex-col justify-between p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 transition-all"
+        >
+          <div>
+            <div class="flex items-center justify-between text-xs text-slate-500">
+              <span class="font-semibold text-blue-700">{catNameMap[art.category] || art.category}</span>
+              <span>{art.publishedAt}</span>
+            </div>
+            <h3 class="mt-2.5 text-base font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
+              {art.title}
+            </h3>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed line-clamp-3">{art.description}</p>
+          </div>
+          <div class="mt-4 text-xs font-semibold text-slate-700 group-hover:text-blue-700">Leer artículo →</div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 5. Editorial Explainer -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+    <div class="rounded-2xl bg-slate-50 border border-slate-200 p-7 sm:p-10">
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+        ¿Qué es Crypto? ¿Por qué aprender sobre activos on-chain?
+      </h2>
+      <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600 leading-relaxed">
+        <p>
+          Las redes blockchain permiten transferir valor digital (como Bitcoin o stablecoins USDT) las 24 horas sin intermediarios bancarios lentos ni sobrecargos cambiarios. Hoy se utilizan tanto para ahorro en dólares digitales en Latinoamérica como para pagar servidores, software internacional y diversificar portafolios.
+        </p>
+        <p>
+          Sin embargo, operar sin conocer los fundamentos de seguridad (verificación 2FA, selección correcta de red TRC20/Arbitrum y detección de apps falsas) suele costar caro. En {SITE.brandName} documentamos cada proceso con capturas, listas de verificación y fechas de revisión claras.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

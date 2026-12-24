@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CATEGORIES } from '../config/site';
+import { ARTICLES } from '../data/articles';
+
+const catNameMap = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.name]));
+---
+<BaseLayout
+  title="Todos los artículos y guías Crypto 2026"
+  description="Explora todas las guías verificadas en español sobre compra de USDT, Bitcoin, pagos digitales, seguridad Web3 y OKX."
+  canonicalPath="/articulos/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <nav class="text-xs text-slate-500 mb-4">
+      <a href="/" class="hover:text-blue-700">Inicio</a>
+      <span class="mx-1.5">/</span>
+      <span class="text-slate-800 font-medium">Artículos</span>
+    </nav>
+
+    <h1 class="text-3xl font-extrabold text-slate-900">Todos los artículos</h1>
+    <p class="mt-2 text-sm text-slate-600">{ARTICLES.length} guías prácticas actualizadas en 2026:</p>
+
+    <div class="mt-5 flex flex-wrap gap-2">
+      <a href="/articulos/" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">Todos ({ARTICLES.length})</a>
+      {CATEGORIES.map((c) => (
+        <a
+          href={`/${c.slug}/`}
+          class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 text-xs font-semibold transition-colors"
+        >
+          {c.name}
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {ARTICLES.map((art) => (
+        <a
+          href={`/${art.slug}/`}
+          class="group flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 hover:shadow-sm transition-all"
+        >
+          <div>
+            <div class="flex items-center justify-between text-xs text-slate-500">
+              <span class="font-semibold text-blue-700">{catNameMap[art.category] || art.category}</span>
+              <span>Verificado {art.verifiedAt}</span>
+            </div>
+            <h2 class="mt-2.5 text-base font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
+              {art.title}
+            </h2>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed line-clamp-3">{art.description}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>{art.readingMinutes} min de lectura</span>
+            <span class="font-semibold text-blue-700">Leer →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
