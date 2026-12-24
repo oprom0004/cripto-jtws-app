@@ -7,11 +7,13 @@ const currentPath = Astro.url.pathname;
     <div class="flex items-center justify-between h-16">
       <!-- Brand Logo -->
       <a href="/" class="flex items-center gap-2.5 group">
-        <div class="w-9 h-9 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm group-hover:bg-blue-700 group-hover:text-white transition-colors">
-          CV
-        </div>
+        <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#0F172A"/>
+          <path d="M18 7L27 12.2V22.6L18 27.8L9 22.6V12.2L18 7Z" stroke="#38BDF8" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M18 12.5L22.8 15.3V20.9L18 23.7L13.2 20.9V15.3L18 12.5Z" fill="#F59E0B"/>
+        </svg>
         <div class="flex flex-col">
-          <span class="text-base font-bold text-slate-900 leading-tight">{SITE.domainDisplay}</span>
+          <span class="text-[15px] font-extrabold tracking-tight text-slate-900 leading-tight">{SITE.domainDisplay}</span>
           <span class="text-[11px] text-slate-500 leading-tight hidden sm:inline">{SITE.tagline}</span>
         </div>
       </a>

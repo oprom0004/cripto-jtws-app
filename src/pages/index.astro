@@ -5,7 +5,6 @@ import { ARTICLES, getFeaturedArticles } from '../data/articles';
 
 const featured = getFeaturedArticles();
 const recent = ARTICLES.slice(0, 6);
-
 const catNameMap = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.name]));
 
 const orgSchema = {
@@ -23,57 +22,138 @@ const orgSchema = {
   canonicalPath="/"
   jsonLd={orgSchema}
 >
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-b from-slate-50 to-white border-b border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-      <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/70 text-blue-700 text-xs font-semibold mb-5">
-          <span>Guías verificadas 2026</span>
-          <span class="text-blue-300">•</span>
-          <span>Español (LatAm y España)</span>
-        </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
-          Tu <span class="text-blue-700">primera parada</span> en el mundo de los activos on-chain
-        </h1>
-        <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed">
-          Aprende desde cero a comprar Bitcoin y USDT con moneda local, pagar servicios online con comisiones mínimas, proteger tus cuentas Web3 y comparar exchanges con datos verificados.
-        </p>
-        <div class="mt-8 flex flex-wrap items-center gap-3">
-          <a
-            href="/principiantes/"
-            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-sm font-semibold transition-colors shadow-sm"
-          >
-            <span>Empezar ruta de aprendizaje</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <a
-            href="/calculadoras/"
-            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-sm font-semibold transition-colors"
-          >
-            <span>Abrir calculadoras gratuitas</span>
-          </a>
-        </div>
-        <!-- Quick Topic Pills -->
-        <div class="mt-7 flex flex-wrap gap-2">
-          {CATEGORIES.map((c) => (
+  <!-- Full-Bleed Editorial Hero (1:1 Coinvado-grade visual impact) -->
+  <section class="relative bg-slate-950 overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="/images/hero-bg.jpg"
+        alt=""
+        class="w-full h-full object-cover object-center opacity-75"
+        loading="eager"
+        width="1920"
+        height="720"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-950/75 to-slate-950/45"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-5">
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-[1.14] tracking-tight">
+            Tu <span class="text-sky-400">primera parada</span> en el mundo de los activos on-chain
+          </h1>
+          <p class="text-sm sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+            Aprende Bitcoin, USDT, pagos internacionales, acciones tecnológicas y seguridad Web3 desde cero. Guías verificadas paso a paso para Latinoamérica y España.
+          </p>
+
+          <!-- 4 Editorial Trust Signals -->
+          <div class="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm text-slate-200">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" /></svg>
+              Guías verificadas 2026
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" /></svg>
+              Tutoriales prácticos P2P
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" /></svg>
+              Enfoque anti-estafas
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" /></svg>
+              Calculadoras gratuitas
+            </span>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
             <a
-              href={`/${c.slug}/`}
-              class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-700 text-xs font-medium text-slate-600 transition-colors"
+              href="/okx/"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold shadow-sm transition-colors"
             >
-              {c.name}
+              <span>Comenzar a aprender</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
             </a>
-          ))}
+            <a
+              href="/calculadoras/"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-sm text-sm font-semibold transition-colors"
+            >
+              <span>Calculadoras Crypto</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Floating Conversion Card (Coinvado-style white frosted card) -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-white/95 backdrop-blur-md p-6 shadow-2xl border border-white/60">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Acceso Oficial Verificado</div>
+                <div class="text-base font-extrabold text-slate-900 mt-0.5">OKX · {SITE.okxRebateLabel}</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-xs font-bold">
+                {SITE.okxReferralCode}
+              </span>
+            </div>
+
+            <p class="mt-3 text-xs text-slate-600 leading-relaxed">
+              Regístrate primero desde el enlace web oficial para vincular el <strong>20% de reembolso automático</strong> en Spot y Futuros; después inicia sesión en OKX Web o en la app oficial.
+            </p>
+
+            <a
+              href={SITE.okxReferralUrl}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              data-track-cta="hero-okx-register"
+              class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 px-4 py-3 text-sm font-bold text-slate-950 shadow-sm transition-colors"
+            >
+              <span>Registrarse en OKX (-20% comisiones)</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+            </a>
+
+            <div class="mt-3 grid grid-cols-2 gap-2 text-xs">
+              <a
+                href="/okx/web/"
+                class="text-center py-2 px-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-medium transition-colors"
+              >
+                Guía OKX Web
+              </a>
+              <a
+                href="/okx/download-app/"
+                class="text-center py-2 px-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-medium transition-colors"
+              >
+                OKX Download App
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 1. Ruta de Aprendizaje (4 Stages) -->
+  <!-- Quick Index Bar -->
+  <div class="bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+        <span class="font-semibold text-slate-900">Accesos directos:</span>
+        <a href="/okx/web/" class="hover:text-blue-700 font-medium">OKX Web</a>
+        <a href="/okx/download-app/" class="hover:text-blue-700 font-medium">OKX App</a>
+        <a href="/usdt/comprar-mexico/" class="hover:text-blue-700 font-medium">USDT México (SPEI)</a>
+        <a href="/usdt/comprar-argentina/" class="hover:text-blue-700 font-medium">USDT Argentina</a>
+        <a href="/usdt/pagar-online/" class="hover:text-blue-700 font-medium">Pagar con USDT</a>
+        <a href="/acciones/nvidia-tesla/" class="hover:text-blue-700 font-medium">Acciones NVDA/TSLA</a>
+      </div>
+      <div class="text-slate-400">Actualizado: {SITE.updatedDate}</div>
+    </div>
+  </div>
+
+  <!-- 1. Ruta de Aprendizaje (4 Core Silos with Crisp Editorial Icons) -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-    <div class="flex items-end justify-between gap-4 mb-7">
+    <div class="flex items-end justify-between gap-4 mb-8">
       <div>
-        <h2 class="text-2xl font-bold text-slate-900">Ruta de Aprendizaje</h2>
-        <p class="text-sm text-slate-600 mt-1">Cuatro bloques ordenados para dominar compras locales, pagos USDT y seguridad real.</p>
+        <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Ruta de Aprendizaje</h2>
+        <p class="text-sm text-slate-600 mt-1">Cuatro áreas clave para operar con criterio, bajas comisiones y seguridad verificada.</p>
       </div>
       <a href="/articulos/" class="hidden sm:inline-block text-sm font-semibold text-blue-700 hover:underline">
         Ver biblioteca completa →
@@ -81,52 +161,69 @@ const orgSchema = {
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      {CATEGORIES.slice(0, 4).map((cat) => (
-        <a
-          href={`/${cat.slug}/`}
-          class="group block p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 hover:shadow-md transition-all"
-        >
-          <div class="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-blue-600 group-hover:text-white text-slate-700 font-bold text-sm flex items-center justify-center transition-colors">
-            {cat.icon}
-          </div>
-          <h3 class="mt-4 text-base font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
-            {cat.name}
-          </h3>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed">{cat.shortDesc}</p>
-          <div class="mt-4 text-xs font-semibold text-blue-700">Explorar guía →</div>
-        </a>
-      ))}
+      <a href="/okx/" class="group p-6 rounded-xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all">
+        <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
+        </div>
+        <h3 class="mt-4 text-base font-bold text-slate-900 group-hover:text-blue-700">OKX y Exchanges</h3>
+        <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">OKX Web, descarga oficial sin apps falsas, reembolso 20% y comparativa frente a Binance.</p>
+      </a>
+
+      <a href="/usdt/" class="group p-6 rounded-xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all">
+        <div class="w-10 h-10 rounded-lg bg-sky-50 text-sky-700 flex items-center justify-center group-hover:bg-sky-600 group-hover:text-white transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        </div>
+        <h3 class="mt-4 text-base font-bold text-slate-900 group-hover:text-blue-700">USDT y Pagos Online</h3>
+        <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">Compra P2P en México, Argentina y Colombia, pagos digitales y redes TRC20 vs Arbitrum.</p>
+      </a>
+
+      <a href="/acciones/" class="group p-6 rounded-xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all">
+        <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+        </div>
+        <h3 class="mt-4 text-base font-bold text-slate-900 group-hover:text-blue-700">Acciones EE. UU.</h3>
+        <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">Cómo acceder a Nvidia, Tesla y grandes tecnológicas desde Latinoamérica usando USDT o brokers.</p>
+      </a>
+
+      <a href="/seguridad/" class="group p-6 rounded-xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all">
+        <div class="w-10 h-10 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center group-hover:bg-slate-900 group-hover:text-white transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+        </div>
+        <h3 class="mt-4 text-base font-bold text-slate-900 group-hover:text-blue-700">Seguridad Web3</h3>
+        <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">Passkeys, 2FA TOTP, lista blanca de retiros y defensa contra apps falsas o address poisoning.</p>
+      </a>
     </div>
   </section>
 
   <!-- 2. Las cuatro guías más buscadas -->
-  <section class="bg-slate-50 border-y border-slate-200/80 py-14">
+  <section class="bg-slate-50 border-y border-slate-200 py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-7">
-        <h2 class="text-2xl font-bold text-slate-900">Las cuatro guías más buscadas</h2>
-        <p class="text-sm text-slate-600 mt-1">Tutoriales verificados paso a paso con tablas reales de comisiones y prevención de estafas.</p>
+      <div class="flex items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Las cuatro guías más buscadas</h2>
+          <p class="text-sm text-slate-600 mt-1">Documentación verificada con tablas de tarifas, tiempos de red y listas de comprobación.</p>
+        </div>
       </div>
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {featured.map((art) => (
+        {featured.map((art, i) => (
           <a
             href={`/${art.slug}/`}
-            class="group flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 hover:shadow-md transition-all"
+            class="group flex flex-col justify-between p-6 rounded-xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all"
           >
             <div>
-              <div class="flex items-center gap-2 text-xs">
-                <span class="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 font-semibold">
-                  {catNameMap[art.category] || art.category}
-                </span>
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-blue-700">{catNameMap[art.category] || art.category}</span>
                 <span class="text-slate-400">Verificado {art.verifiedAt}</span>
               </div>
-              <h3 class="mt-3 text-lg font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
+              <h3 class="mt-2.5 text-lg font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
                 {art.title}
               </h3>
               <p class="mt-2 text-sm text-slate-600 leading-relaxed line-clamp-2">{art.description}</p>
             </div>
             <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span>Lectura: {art.readingMinutes} min</span>
-              <span class="font-semibold text-blue-700 group-hover:translate-x-0.5 transition-transform">Leer guía →</span>
+              <span>Guía #{i + 1} · {art.readingMinutes} min de lectura</span>
+              <span class="font-semibold text-blue-700">Leer ahora →</span>
             </div>
           </a>
         ))}
@@ -134,88 +231,89 @@ const orgSchema = {
     </div>
   </section>
 
-  <!-- 3. Herramientas Prácticas (Calculators) -->
+  <!-- 3. Herramientas Prácticas -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-    <div class="flex items-end justify-between gap-4 mb-7">
+    <div class="flex items-end justify-between gap-4 mb-8">
       <div>
-        <h2 class="text-2xl font-bold text-slate-900">Herramientas Prácticas</h2>
-        <p class="text-sm text-slate-600 mt-1">Calculadoras gratuitas en tiempo real — sin registro, 100% en tu navegador.</p>
+        <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Herramientas Prácticas</h2>
+        <p class="text-sm text-slate-600 mt-1">Calculadoras de trading e inversión gratuitas, sin registro y con cálculo instantáneo.</p>
       </div>
       <a href="/calculadoras/" class="text-sm font-semibold text-blue-700 hover:underline">
-        Abrir todas →
+        Ver todas →
       </a>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <a href="/calculadoras/#dca" class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-amber-400 hover:shadow-sm transition-all">
-        <div class="text-xs font-bold uppercase tracking-wider text-amber-600">Inversión</div>
-        <h3 class="mt-2 text-base font-bold text-slate-900">Calculadora DCA</h3>
-        <p class="mt-1.5 text-sm text-slate-600">Simula aportes semanales o mensuales en Bitcoin y estima precio promedio y retorno.</p>
+      <a href="/calculadoras/#dca" class="p-5 rounded-xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm transition-all">
+        <div class="text-xs font-bold text-blue-700">Inversión</div>
+        <h3 class="mt-1.5 text-base font-bold text-slate-900">Calculadora DCA</h3>
+        <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">Simula compras periódicas de Bitcoin y estima capital final y retorno compuesto.</p>
       </a>
-      <a href="/calculadoras/#position" class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 hover:shadow-sm transition-all">
-        <div class="text-xs font-bold uppercase tracking-wider text-blue-600">Gestión de Riesgo</div>
-        <h3 class="mt-2 text-base font-bold text-slate-900">Tamaño de Posición</h3>
-        <p class="mt-1.5 text-sm text-slate-600">Calcula el monto exacto a invertir según tu capital, porcentaje de riesgo y stop-loss.</p>
+      <a href="/calculadoras/#position" class="p-5 rounded-xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm transition-all">
+        <div class="text-xs font-bold text-sky-700">Gestión de Riesgo</div>
+        <h3 class="mt-1.5 text-base font-bold text-slate-900">Tamaño de Posición</h3>
+        <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">Calcula el tamaño exacto según tu capital, porcentaje de riesgo y Stop-Loss.</p>
       </a>
-      <a href="/calculadoras/#liquidation" class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-slate-400 hover:shadow-sm transition-all">
-        <div class="text-xs font-bold uppercase tracking-wider text-slate-600">Futuros</div>
-        <h3 class="mt-2 text-base font-bold text-slate-900">Precio de Liquidación</h3>
-        <p class="mt-1.5 text-sm text-slate-600">Estima el nivel de liquidación en contratos Long o Short antes de abrir margen.</p>
+      <a href="/calculadoras/#liquidation" class="p-5 rounded-xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm transition-all">
+        <div class="text-xs font-bold text-slate-700">Futuros</div>
+        <h3 class="mt-1.5 text-base font-bold text-slate-900">Precio de Liquidación</h3>
+        <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">Estima tu nivel de liquidación en Long o Short antes de usar apalancamiento.</p>
       </a>
-      <a href="/calculadoras/#fees" class="p-5 rounded-2xl bg-slate-900 text-white border border-slate-800 hover:bg-slate-800 transition-all">
-        <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Ahorro Real</div>
-        <h3 class="mt-2 text-base font-bold text-white">Comisiones y -20% OKX</h3>
-        <p class="mt-1.5 text-sm text-slate-300">Calcula cuánto ahorras al año activando el 20% de reembolso con el código {SITE.okxReferralCode}.</p>
+      <a href="/calculadoras/#fees" class="p-5 rounded-xl bg-slate-900 text-white border border-slate-800 hover:bg-slate-800 transition-all">
+        <div class="text-xs font-bold text-amber-400">Reembolso -20%</div>
+        <h3 class="mt-1.5 text-base font-bold text-white">Comisiones OKX</h3>
+        <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">Calcula tu ahorro anual activando el código {SITE.okxReferralCode} en Spot y Futuros.</p>
       </a>
     </div>
   </section>
 
-  <!-- 4. Artículos Recientes -->
+  <!-- 4. Artículos Recientes (Compact Editorial List) -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
-    <div class="flex items-end justify-between gap-4 mb-7">
+    <div class="flex items-end justify-between gap-4 mb-6">
       <div>
-        <h2 class="text-2xl font-bold text-slate-900">Artículos recientes</h2>
-        <p class="text-sm text-slate-600 mt-1">Actualizados con datos y comisiones comprobadas en 2026.</p>
+        <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Artículos recientes</h2>
       </div>
       <a href="/articulos/" class="text-sm font-semibold text-blue-700 hover:underline">
         Ver los {ARTICLES.length} artículos →
       </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div class="divide-y divide-slate-200 border-y border-slate-200 bg-white">
       {recent.map((art) => (
         <a
           href={`/${art.slug}/`}
-          class="group flex flex-col justify-between p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 transition-all"
+          class="group py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50/70 px-3 -mx-3 rounded-lg transition-colors"
         >
-          <div>
-            <div class="flex items-center justify-between text-xs text-slate-500">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2.5 text-xs text-slate-500">
               <span class="font-semibold text-blue-700">{catNameMap[art.category] || art.category}</span>
+              <span>·</span>
               <span>{art.publishedAt}</span>
+              <span>·</span>
+              <span>{art.readingMinutes} min</span>
             </div>
-            <h3 class="mt-2.5 text-base font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
+            <h3 class="mt-1 text-base font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
               {art.title}
             </h3>
-            <p class="mt-2 text-xs text-slate-600 leading-relaxed line-clamp-3">{art.description}</p>
           </div>
-          <div class="mt-4 text-xs font-semibold text-slate-700 group-hover:text-blue-700">Leer artículo →</div>
+          <span class="shrink-0 text-xs font-semibold text-slate-500 group-hover:text-blue-700">Leer guía →</span>
         </a>
       ))}
     </div>
   </section>
 
-  <!-- 5. Editorial Explainer -->
+  <!-- 5. Editorial Context Block -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
-    <div class="rounded-2xl bg-slate-50 border border-slate-200 p-7 sm:p-10">
-      <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+    <div class="rounded-xl bg-slate-50 border border-slate-200 p-7 sm:p-9">
+      <h2 class="text-xl font-extrabold text-slate-900">
         ¿Qué es Crypto? ¿Por qué aprender sobre activos on-chain?
       </h2>
-      <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600 leading-relaxed">
+      <div class="mt-3.5 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600 leading-relaxed">
         <p>
           Las redes blockchain permiten transferir valor digital (como Bitcoin o stablecoins USDT) las 24 horas sin intermediarios bancarios lentos ni sobrecargos cambiarios. Hoy se utilizan tanto para ahorro en dólares digitales en Latinoamérica como para pagar servidores, software internacional y diversificar portafolios.
         </p>
         <p>
-          Sin embargo, operar sin conocer los fundamentos de seguridad (verificación 2FA, selección correcta de red TRC20/Arbitrum y detección de apps falsas) suele costar caro. En {SITE.brandName} documentamos cada proceso con capturas, listas de verificación y fechas de revisión claras.
+          Operar sin conocer los fundamentos de seguridad (2FA, selección correcta de red TRC20/Arbitrum y detección de apps falsas) suele resultar costoso. En {SITE.brandName} documentamos cada procedimiento con listas de verificación y fechas de revisión transparentes.
         </p>
       </div>
     </div>
