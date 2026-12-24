@@ -3,41 +3,41 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../config/site';
 ---
 <BaseLayout
-  title="Herramientas Pr谩cticas y Calculadoras Crypto (DCA, Posici贸n, Liquidaci贸n)"
-  description="Calculadoras gratuitas en espa帽ol: simulador DCA de Bitcoin, tama帽o de posici贸n por stop-loss, precio de liquidaci贸n en futuros y ahorro anual con 20% de reembolso en OKX."
+  title="Herramientas Prácticas y Calculadoras Crypto (DCA, Posición, Liquidación)"
+  description="Calculadoras gratuitas en español: simulador DCA de Bitcoin, tamaño de posición por stop-loss, precio de liquidación en futuros y ahorro anual con 20% de reembolso en OKX."
   canonicalPath="/calculadoras/"
 >
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <nav class="text-xs text-slate-500 mb-4">
       <a href="/" class="hover:text-blue-700">Inicio</a>
       <span class="mx-1.5">/</span>
-      <span class="text-slate-800 font-medium">Herramientas Pr谩cticas</span>
+      <span class="text-slate-800 font-medium">Herramientas Prácticas</span>
     </nav>
 
-    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Herramientas Pr谩cticas</h1>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Herramientas Prácticas</h1>
     <p class="mt-2.5 text-sm sm:text-base text-slate-600 max-w-2xl">
-      Cuatro calculadoras instant谩neas para planificar compras peri贸dicas, controlar tu riesgo antes de abrir operaciones y estimar el ahorro real en comisiones.
+      Cuatro calculadoras instantáneas para planificar compras periódicas, controlar tu riesgo antes de abrir operaciones y estimar el ahorro real en comisiones.
     </p>
 
     <div class="mt-6 flex flex-wrap gap-2 text-xs font-semibold">
       <a href="#dca" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700">1. Calculadora DCA</a>
-      <a href="#position" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700">2. Tama帽o de Posici贸n</a>
-      <a href="#liquidation" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700">3. Precio de Liquidaci贸n</a>
+      <a href="#position" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700">2. Tamaño de Posición</a>
+      <a href="#liquidation" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700">3. Precio de Liquidación</a>
       <a href="#fees" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800">4. Comisiones y -20% OKX</a>
     </div>
 
     <div class="mt-8 space-y-8">
       <!-- 1. Calculadora DCA -->
       <section id="dca" class="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-sm scroll-mt-24">
-        <h2 class="text-xl font-bold text-slate-900">1. Calculadora DCA (Compra Peri贸dica)</h2>
-        <p class="text-sm text-slate-600 mt-1">Estima cu谩nto acumular铆as invirtiendo un monto fijo cada mes con rendimiento anual compuesto estimado.</p>
+        <h2 class="text-xl font-bold text-slate-900">1. Calculadora DCA (Compra Periódica)</h2>
+        <p class="text-sm text-slate-600 mt-1">Estima cuánto acumularías invirtiendo un monto fijo cada mes con rendimiento anual compuesto estimado.</p>
         <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
           <label class="block">
             <span class="text-xs font-semibold text-slate-700">Aporte mensual (USDT)</span>
             <input id="dca-monthly" type="number" value="100" min="1" class="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
           </label>
           <label class="block">
-            <span class="text-xs font-semibold text-slate-700">Duraci贸n (meses)</span>
+            <span class="text-xs font-semibold text-slate-700">Duración (meses)</span>
             <input id="dca-months" type="number" value="24" min="1" max="240" class="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
           </label>
           <label class="block">
@@ -61,17 +61,17 @@ import { SITE } from '../config/site';
         </div>
       </section>
 
-      <!-- 2. Calculadora de Tama帽o de Posici贸n -->
+      <!-- 2. Calculadora de Tamaño de Posición -->
       <section id="position" class="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-sm scroll-mt-24">
-        <h2 class="text-xl font-bold text-slate-900">2. Calculadora de Tama帽o de Posici贸n</h2>
-        <p class="text-sm text-slate-600 mt-1">Calcula exactamente cu谩nto tama帽o abrir seg煤n tu capital, tu riesgo m谩ximo por operaci贸n y tu distancia al Stop-Loss.</p>
+        <h2 class="text-xl font-bold text-slate-900">2. Calculadora de Tamaño de Posición</h2>
+        <p class="text-sm text-slate-600 mt-1">Calcula exactamente cuánto tamaño abrir según tu capital, tu riesgo máximo por operación y tu distancia al Stop-Loss.</p>
         <div class="mt-5 grid grid-cols-1 sm:grid-cols-4 gap-4">
           <label class="block">
             <span class="text-xs font-semibold text-slate-700">Capital total (USDT)</span>
             <input id="pos-balance" type="number" value="1000" min="1" class="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
           </label>
           <label class="block">
-            <span class="text-xs font-semibold text-slate-700">Riesgo por operaci贸n (%)</span>
+            <span class="text-xs font-semibold text-slate-700">Riesgo por operación (%)</span>
             <input id="pos-risk" type="number" value="2" step="0.5" min="0.1" max="50" class="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
           </label>
           <label class="block">
@@ -85,27 +85,27 @@ import { SITE } from '../config/site';
         </div>
         <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
           <div>
-            <div class="text-xs text-slate-500">P茅rdida m谩xima permitida</div>
+            <div class="text-xs text-slate-500">Pérdida máxima permitida</div>
             <div id="pos-maxloss" class="text-lg font-bold text-slate-900 mt-0.5">$20.00</div>
           </div>
           <div>
-            <div class="text-xs text-slate-500">Tama帽o de posici贸n sugerido</div>
+            <div class="text-xs text-slate-500">Tamaño de posición sugerido</div>
             <div id="pos-size" class="text-lg font-bold text-blue-700 mt-0.5">$1,000.00</div>
           </div>
           <div>
             <div class="text-xs text-slate-500">Distancia Stop-Loss / Cantidad</div>
-            <div id="pos-qty" class="text-lg font-bold text-slate-800 mt-0.5">2.00% 路 0.01053 uds</div>
+            <div id="pos-qty" class="text-lg font-bold text-slate-800 mt-0.5">2.00% · 0.01053 uds</div>
           </div>
         </div>
       </section>
 
-      <!-- 3. Calculadora de Precio de Liquidaci贸n -->
+      <!-- 3. Calculadora de Precio de Liquidación -->
       <section id="liquidation" class="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-sm scroll-mt-24">
-        <h2 class="text-xl font-bold text-slate-900">3. Calculadora de Precio de Liquidaci贸n (Margen Aislado)</h2>
-        <p class="text-sm text-slate-600 mt-1">Referencia educativa para estimar el nivel aproximado de liquidaci贸n (considerando 0.5% de margen de mantenimiento).</p>
+        <h2 class="text-xl font-bold text-slate-900">3. Calculadora de Precio de Liquidación (Margen Aislado)</h2>
+        <p class="text-sm text-slate-600 mt-1">Referencia educativa para estimar el nivel aproximado de liquidación (considerando 0.5% de margen de mantenimiento).</p>
         <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
           <label class="block">
-            <span class="text-xs font-semibold text-slate-700">Direcci贸n</span>
+            <span class="text-xs font-semibold text-slate-700">Dirección</span>
             <select id="liq-side" class="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
               <option value="long">Long (Compra / Alcista)</option>
               <option value="short">Short (Venta / Bajista)</option>
@@ -122,7 +122,7 @@ import { SITE } from '../config/site';
         </div>
         <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
           <div>
-            <div class="text-xs text-slate-500">Precio de liquidaci贸n estimado</div>
+            <div class="text-xs text-slate-500">Precio de liquidación estimado</div>
             <div id="liq-price" class="text-lg font-bold text-slate-900 mt-0.5">$85,975.00</div>
           </div>
           <div>
@@ -135,10 +135,10 @@ import { SITE } from '../config/site';
       <!-- 4. Calculadora de Comisiones y Ahorro 20% OKX -->
       <section id="fees" class="p-6 sm:p-8 rounded-2xl bg-slate-900 text-white border border-slate-800 shadow-sm scroll-mt-24">
         <div class="inline-block px-2.5 py-0.5 rounded-md bg-amber-400/20 text-amber-300 text-xs font-semibold mb-2">
-          C贸digo {SITE.okxReferralCode} 路 {SITE.okxRebateLabel}
+          Código {SITE.okxReferralCode} · {SITE.okxRebateLabel}
         </div>
         <h2 class="text-xl font-bold text-white">4. Calculadora de Comisiones y Ahorro Anual</h2>
-        <p class="text-sm text-slate-300 mt-1">Comprueba cu谩nto te ahorras en un a帽o operando Spot o Futuros en OKX con el 20% de reembolso activo.</p>
+        <p class="text-sm text-slate-300 mt-1">Comprueba cuánto te ahorras en un año operando Spot o Futuros en OKX con el 20% de reembolso activo.</p>
         <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <label class="block">
             <span class="text-xs font-semibold text-slate-300">Volumen mensual de trading (USDT)</span>
@@ -156,16 +156,16 @@ import { SITE } from '../config/site';
         </div>
         <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-800/80 border border-slate-700">
           <div>
-            <div class="text-xs text-slate-400">Comisi贸n anual est谩ndar</div>
+            <div class="text-xs text-slate-400">Comisión anual estándar</div>
             <div id="fee-std" class="text-lg font-bold text-white mt-0.5">$120.00</div>
           </div>
           <div>
-            <div class="text-xs text-slate-400">Con c贸digo {SITE.okxReferralCode} (-20%)</div>
+            <div class="text-xs text-slate-400">Con código {SITE.okxReferralCode} (-20%)</div>
             <div id="fee-net" class="text-lg font-bold text-cyan-300 mt-0.5">$96.00</div>
           </div>
           <div>
             <div class="text-xs text-slate-400">Ahorro anual directo</div>
-            <div id="fee-save" class="text-lg font-bold text-amber-400 mt-0.5">$24.00 / a帽o</div>
+            <div id="fee-save" class="text-lg font-bold text-amber-400 mt-0.5">$24.00 / año</div>
           </div>
         </div>
         <div class="mt-5 flex flex-wrap items-center gap-3">
@@ -177,9 +177,9 @@ import { SITE } from '../config/site';
             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-bold transition-colors"
           >
             <span>Activar 20% de reembolso en OKX</span>
-            <span aria-hidden="true">鈫?/span>
+            <span aria-hidden="true">→</span>
           </a>
-          <span class="text-xs text-slate-400">C贸digo aplicado autom谩ticamente: <strong class="text-white">{SITE.okxReferralCode}</strong></span>
+          <span class="text-xs text-slate-400">Código aplicado automáticamente: <strong class="text-white">{SITE.okxReferralCode}</strong></span>
         </div>
       </section>
     </div>
@@ -190,7 +190,6 @@ import { SITE } from '../config/site';
       function fmt(n) {
         return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
-
       function calcDca() {
         var m = parseFloat(document.getElementById('dca-monthly').value) || 0;
         var n = parseInt(document.getElementById('dca-months').value, 10) || 0;
@@ -204,7 +203,6 @@ import { SITE } from '../config/site';
         document.getElementById('dca-final').textContent = fmt(fv);
         document.getElementById('dca-profit').textContent = (profit >= 0 ? '+' : '') + fmt(profit) + ' (' + pct.toFixed(1) + '%)';
       }
-
       function calcPos() {
         var bal = parseFloat(document.getElementById('pos-balance').value) || 0;
         var risk = parseFloat(document.getElementById('pos-risk').value) || 0;
@@ -216,9 +214,8 @@ import { SITE } from '../config/site';
         var qty = entry > 0 ? size / entry : 0;
         document.getElementById('pos-maxloss').textContent = fmt(maxLoss);
         document.getElementById('pos-size').textContent = fmt(size);
-        document.getElementById('pos-qty').textContent = (dist * 100).toFixed(2) + '% 路 ' + qty.toFixed(5) + ' uds';
+        document.getElementById('pos-qty').textContent = (dist * 100).toFixed(2) + '% · ' + qty.toFixed(5) + ' uds';
       }
-
       function calcLiq() {
         var side = document.getElementById('liq-side').value;
         var entry = parseFloat(document.getElementById('liq-entry').value) || 0;
@@ -229,7 +226,6 @@ import { SITE } from '../config/site';
         document.getElementById('liq-price').textContent = fmt(Math.max(0, liq));
         document.getElementById('liq-dist').textContent = (dist >= 0 ? '+' : '') + dist.toFixed(2) + '%';
       }
-
       function calcFees() {
         var vol = parseFloat(document.getElementById('fee-vol').value) || 0;
         var rate = parseFloat(document.getElementById('fee-type').value) || 0.001;
@@ -238,9 +234,8 @@ import { SITE } from '../config/site';
         var net = annualStd - save;
         document.getElementById('fee-std').textContent = fmt(annualStd);
         document.getElementById('fee-net').textContent = fmt(net);
-        document.getElementById('fee-save').textContent = fmt(save) + ' / a帽o';
+        document.getElementById('fee-save').textContent = fmt(save) + ' / año';
       }
-
       ['dca-monthly', 'dca-months', 'dca-apy'].forEach(function (id) {
         document.getElementById(id).addEventListener('input', calcDca);
       });
@@ -255,7 +250,6 @@ import { SITE } from '../config/site';
         document.getElementById(id).addEventListener('input', calcFees);
         document.getElementById(id).addEventListener('change', calcFees);
       });
-
       calcDca();
       calcPos();
       calcLiq();
@@ -263,4 +257,3 @@ import { SITE } from '../config/site';
     })();
   </script>
 </BaseLayout>
-
