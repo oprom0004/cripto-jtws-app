@@ -24,7 +24,7 @@ const currentPath = Astro.url.pathname;
           href="/"
           class:list={[
             'px-3 py-2 rounded-lg text-sm font-medium transition-colors',
-            currentPath === '/' ? 'text-blue-700 bg-blue-50' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100',
+            currentPath === '/' ? 'text-slate-900 font-semibold border-b-2 border-slate-900' : 'text-slate-600 hover:text-slate-900',
           ]}
         >
           Inicio
@@ -60,7 +60,7 @@ const currentPath = Astro.url.pathname;
           href="/calculadoras/"
           class:list={[
             'px-3 py-2 rounded-lg text-sm font-medium transition-colors',
-            currentPath.startsWith('/calculadoras') ? 'text-blue-700 bg-blue-50' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100',
+            currentPath.startsWith('/calculadoras') ? 'text-slate-900 font-semibold border-b-2 border-slate-900' : 'text-slate-600 hover:text-slate-900',
           ]}
         >
           Calculadoras
@@ -70,7 +70,7 @@ const currentPath = Astro.url.pathname;
           href="/articulos/"
           class:list={[
             'px-3 py-2 rounded-lg text-sm font-medium transition-colors',
-            currentPath === '/articulos/' ? 'text-blue-700 bg-blue-50' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100',
+            currentPath === '/articulos/' ? 'text-slate-900 font-semibold border-b-2 border-slate-900' : 'text-slate-600 hover:text-slate-900',
           ]}
         >
           Artículos
@@ -80,7 +80,7 @@ const currentPath = Astro.url.pathname;
           href="/about/"
           class:list={[
             'px-3 py-2 rounded-lg text-sm font-medium transition-colors',
-            currentPath === '/about/' ? 'text-blue-700 bg-blue-50' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100',
+            currentPath === '/about/' ? 'text-slate-900 font-semibold border-b-2 border-slate-900' : 'text-slate-600 hover:text-slate-900',
           ]}
         >
           Sobre nosotros
