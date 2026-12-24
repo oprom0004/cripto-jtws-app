@@ -6,9 +6,11 @@ import { SITE, CATEGORIES } from '../config/site';
     <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
       <div class="md:col-span-2">
         <a href="/" class="inline-flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center font-extrabold text-xs">
-            CV
-          </div>
+          <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#0F172A"/>
+            <path d="M18 7L27 12.2V22.6L18 27.8L9 22.6V12.2L18 7Z" stroke="#38BDF8" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M18 12.5L22.8 15.3V20.9L18 23.7L13.2 20.9V15.3L18 12.5Z" fill="#F59E0B"/>
+          </svg>
           <span class="text-base font-bold text-slate-900">{SITE.domainDisplay}</span>
         </a>
         <p class="mt-3 text-sm text-slate-600 max-w-md leading-relaxed">
