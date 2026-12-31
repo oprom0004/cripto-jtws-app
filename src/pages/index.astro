@@ -25,14 +25,18 @@ const orgSchema = {
   <!-- Full-Bleed Editorial Hero (No pill badges, no arrows, no colored icon boxes) -->
   <section class="relative bg-slate-950 overflow-hidden">
     <div class="absolute inset-0">
-      <img
-        src="/images/hero-bg.jpg"
-        alt=""
-        class="w-full h-full object-cover object-center opacity-75"
-        loading="eager"
-        width="1920"
-        height="720"
-      />
+      <picture>
+        <source srcset="/images/hero-bg.webp" type="image/webp" />
+        <img
+          src="/images/hero-bg.jpg"
+          alt=""
+          class="w-full h-full object-cover object-center opacity-75"
+          loading="eager"
+          fetchpriority="high"
+          width="1920"
+          height="720"
+        />
+      </picture>
       <div class="absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-950/75 to-slate-950/45"></div>
     </div>
 

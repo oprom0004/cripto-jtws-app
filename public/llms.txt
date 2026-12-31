@@ -1,0 +1,35 @@
+# CriptoGuía (cripto.jtws.app)
+
+> Plataforma educativa independiente en español sobre Bitcoin, USDT, pagos digitales, acciones tokenizadas/EE. UU., seguridad Web3 y uso oficial de OKX para Latinoamérica y España. Actualizado: 2027-01-01.
+
+## Páginas principales
+- [Inicio](https://cripto.jtws.app/): Portal principal de aprendizaje crypto en español.
+- [Hub USDT Latinoamérica](https://cripto.jtws.app/usdt/): Guía central para comprar, vender y usar USDT en México, Colombia, Chile, Argentina, Perú y Venezuela.
+- [Hub OKX en Español](https://cripto.jtws.app/okx/): Guías de OKX Web, descarga oficial App/APK, comisiones y comparativa con Binance.
+- [Calculadoras Crypto Gratuitas](https://cripto.jtws.app/calculadoras/): Calculadora DCA Bitcoin, tamaño de posición, precio de liquidación y ahorro de comisiones.
+- [Biblioteca de Artículos](https://cripto.jtws.app/articulos/): Índice completo de guías verificadas.
+
+## Guías USDT por país y pagos (2027)
+- [Comprar USDT en Colombia (Nequi, Bancolombia, PSE)](https://cripto.jtws.app/usdt/comprar-colombia/)
+- [Comprar USDT en México (SPEI)](https://cripto.jtws.app/usdt/comprar-mexico/)
+- [Comprar USDT en Chile (CuentaRUT y bancos)](https://cripto.jtws.app/usdt/comprar-chile/)
+- [Comprar USDT en Argentina (MercadoPago y CBU/CVU)](https://cripto.jtws.app/usdt/comprar-argentina/)
+- [Comprar USDT en Perú (Yape, Plin, BCP)](https://cripto.jtws.app/usdt/comprar-peru/)
+- [Comprar USDT en Venezuela (Pago Móvil, Banesco)](https://cripto.jtws.app/usdt/comprar-venezuela/)
+- [Cómo vender USDT y retirar a tu banco en Latinoamérica](https://cripto.jtws.app/usdt/vender-retirar-latam/)
+- [Redes USDT: TRC20 vs Arbitrum vs ERC20](https://cripto.jtws.app/usdt/trc20-vs-arbitrum/)
+- [Pagar servicios online, VPS e IA con USDT](https://cripto.jtws.app/usdt/pagar-online/)
+
+## Guías OKX, Acciones y Seguridad Web3
+- [OKX Web: acceso oficial y QR](https://cripto.jtws.app/okx/web/)
+- [Descargar OKX App y APK oficial (Android, iOS, PC)](https://cripto.jtws.app/okx/apk/)
+- [OKX vs Binance: comisiones y Proof of Reserves](https://cripto.jtws.app/okx/vs-binance/)
+- [Código de referido OKX (ACE528829 -20%)](https://cripto.jtws.app/okx/codigo-referido/)
+- [Comprar acciones de Nvidia y Tesla desde Latinoamérica](https://cripto.jtws.app/acciones/nvidia-tesla/)
+- [Seguridad Crypto: 2FA, Passkey y lista blanca](https://cripto.jtws.app/seguridad/2fa-passkey/)
+- [Address Poisoning en USDT: qué es y cómo evitarlo](https://cripto.jtws.app/seguridad/address-poisoning/)
+- [Cómo comprar Bitcoin desde 10 USD](https://cripto.jtws.app/comprar-bitcoin/)
+
+## Metadatos técnicos
+- Sitemap: https://cripto.jtws.app/sitemap.xml
+- Idioma: Español (Latinoamérica / es)
