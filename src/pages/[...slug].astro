@@ -36,18 +36,83 @@ const canonicalUrl = new URL(canonicalPath, SITE.siteUrl).toString();
 
 const pageTitle = isCategory
   ? props.cat.slug === 'okx'
-    ? 'OKX en Español 2026: OKX Web, Descarga App, Comisiones y Código -20%'
+    ? 'OKX en Español 2027: OKX Web, Descarga App, Comisiones y Código -20%'
     : props.cat.slug === 'usdt'
-      ? 'USDT en Español 2026: Comprar en LatAm, Pagar Online y Redes TRC20/Arbitrum'
+      ? 'USDT en Español 2027: Comprar en México, Colombia, Argentina, Chile y Redes'
       : props.cat.slug === 'acciones'
-        ? 'Acciones de EE. UU. 2026: Cómo Invertir en Nvidia, Tesla y Tech con USDT'
-        : `${props.cat.name} — Guías Crypto 2026`
+        ? 'Acciones de EE. UU. 2027: Cómo Invertir en Nvidia, Tesla y Tech con USDT'
+        : `${props.cat.name} — Guías Crypto 2027`
   : article!.title;
 
-const pageDescription = isCategory ? props.cat.shortDesc : article!.description;
+const pageDescription = isCategory
+  ? props.cat.slug === 'usdt'
+    ? 'Guía completa 2027 para comprar y usar USDT en Latinoamérica (México SPEI, Colombia Nequi/PSE, Argentina MercadoPago, Chile CuentaRUT), comparar redes TRC20 vs Arbitrum y pagar servicios online.'
+    : props.cat.shortDesc
+  : article!.description;
+
+const usdtHubFaq = [
+  {
+    q: '¿Cuál es la forma más barata de comprar USDT desde Latinoamérica en 2027?',
+    a: 'El mercado P2P verificado (0% comisión de plataforma) usando transferencia bancaria local: SPEI en México, Nequi o Bancolombia en Colombia, MercadoPago/CBU en Argentina y CuentaRUT o transferencia bancaria en Chile.',
+  },
+  {
+    q: '¿Qué red conviene elegir al retirar o enviar USDT: TRC20 o Arbitrum?',
+    a: 'Para envíos entre exchanges o pagos de bajo monto, Arbitrum y Optimism suelen costar entre 0.10 y 0.30 USD. TRC20 sigue siendo la red más aceptada por comercios y pasarelas, aunque su tarifa ronda 1 USD.',
+  },
+  {
+    q: '¿Por qué no conviene comprar USDT con tarjeta bancaria local?',
+    a: 'Muchas tarjetas en Latinoamérica aplican comisión de avance en efectivo, tipo de cambio desfavorable o bloqueos antifraude, encareciendo la operación entre un 4% y un 9% frente al P2P.',
+  },
+  {
+    q: '¿Es seguro comprar USDT por P2P con Nequi, SPEI o CuentaRUT?',
+    a: 'Sí, siempre que operes dentro del sistema de depósito en garantía (escrow) del exchange, elijas comerciantes con +98% de cumplimiento y transfieras únicamente desde una cuenta bancaria a tu propio nombre.',
+  },
+];
 
 const schemas: Record<string, unknown>[] = [];
-if (article) {
+if (isCategory) {
+  schemas.push(
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: pageTitle,
+      description: pageDescription,
+      url: canonicalUrl,
+      inLanguage: 'es',
+      dateModified: SITE.updatedDate,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE.siteUrl },
+        { '@type': 'ListItem', position: 2, name: props.cat.name, item: canonicalUrl },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: `Guías de ${props.cat.name}`,
+      itemListElement: categoryArticles.map((art, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: new URL(`/${art.slug}/`, SITE.siteUrl).toString(),
+        name: art.title,
+      })),
+    }
+  );
+  if (props.cat.slug === 'usdt') {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: usdtHubFaq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    });
+  }
+} else if (article) {
   schemas.push(
     {
       '@context': 'https://schema.org',
@@ -103,11 +168,130 @@ if (article) {
       </nav>
 
       <div class="max-w-3xl">
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
-          {props.cat.slug === 'okx' ? 'OKX en Español 2026: Web, App y Guías Oficiales' : props.cat.name}
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+          {props.cat.slug === 'okx'
+            ? 'OKX en Español 2027: Web, App y Guías Oficiales'
+            : props.cat.slug === 'usdt'
+              ? 'Cómo comprar y usar USDT en Latinoamérica (2027)'
+              : props.cat.name}
         </h1>
-        <p class="mt-3 text-base text-slate-600 leading-relaxed">{props.cat.shortDesc}</p>
+        <p class="mt-3 text-base text-slate-600 leading-relaxed">{pageDescription}</p>
       </div>
+
+      {props.cat.slug === 'usdt' && (
+        <div class="mt-6 space-y-6">
+          <div class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-semibold text-amber-400 uppercase tracking-wider">
+                P2P 0% comisión · Código {SITE.okxReferralCode}
+              </div>
+              <div class="text-lg font-bold mt-1">Compra USDT con tu banco local y ahorra 20% en trading</div>
+              <p class="text-xs text-slate-300 mt-1 max-w-2xl">
+                Opera con SPEI (México), Nequi/Bancolombia (Colombia), MercadoPago (Argentina) o CuentaRUT (Chile) bajo depósito en garantía y retira por Arbitrum o TRC20.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 shrink-0">
+              <a
+                href={SITE.okxReferralUrl}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                data-track-cta="hub-usdt-register"
+                class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-bold transition-colors"
+              >
+                Comprar USDT en OKX (-20%)
+              </a>
+              <a
+                href="/usdt/trc20-vs-arbitrum/"
+                class="px-4 py-2.5 rounded-xl border border-slate-600 hover:border-slate-400 text-white text-sm font-semibold transition-colors"
+              >
+                Comparar redes
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h2 class="text-base font-bold text-slate-900">Guía rápida por país: cómo comprar USDT en 2027</h2>
+              <span class="text-xs text-slate-500">Actualizado: {SITE.updatedDate}</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50/70 text-xs uppercase text-slate-500 border-b border-slate-200">
+                  <tr>
+                    <th class="px-5 py-3 font-semibold">País</th>
+                    <th class="px-5 py-3 font-semibold">Métodos locales más usados</th>
+                    <th class="px-5 py-3 font-semibold">Comisión P2P</th>
+                    <th class="px-5 py-3 font-semibold">Tutorial paso a paso</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">
+                  <tr>
+                    <td class="px-5 py-3.5 font-semibold text-slate-900">Colombia (COP)</td>
+                    <td class="px-5 py-3.5">Nequi, Bancolombia, Daviplata, PSE</td>
+                    <td class="px-5 py-3.5">0% en P2P</td>
+                    <td class="px-5 py-3.5">
+                      <a href="/usdt/comprar-colombia/" class="font-semibold text-blue-700 hover:underline">
+                        Comprar USDT en Colombia
+                      </a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3.5 font-semibold text-slate-900">México (MXN)</td>
+                    <td class="px-5 py-3.5">SPEI 24/7 (BBVA, Nu, Santander, STP)</td>
+                    <td class="px-5 py-3.5">0% en P2P</td>
+                    <td class="px-5 py-3.5">
+                      <a href="/usdt/comprar-mexico/" class="font-semibold text-blue-700 hover:underline">
+                        Comprar USDT en México
+                      </a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3.5 font-semibold text-slate-900">Chile (CLP)</td>
+                    <td class="px-5 py-3.5">CuentaRUT, Banco de Chile, Santander, BCI</td>
+                    <td class="px-5 py-3.5">0% en P2P</td>
+                    <td class="px-5 py-3.5">
+                      <a href="/usdt/comprar-chile/" class="font-semibold text-blue-700 hover:underline">
+                        Comprar USDT en Chile
+                      </a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3.5 font-semibold text-slate-900">Argentina (ARS)</td>
+                    <td class="px-5 py-3.5">MercadoPago, CBU / CVU, Lemon / Brubank</td>
+                    <td class="px-5 py-3.5">0% en P2P</td>
+                    <td class="px-5 py-3.5">
+                      <a href="/usdt/comprar-argentina/" class="font-semibold text-blue-700 hover:underline">
+                        Comprar USDT en Argentina
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+              <h2 class="text-sm font-bold text-slate-900">¿Qué red usar al transferir USDT?</h2>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Evita pagar de más en ERC20 (Ethereum). Para traspasos entre exchanges o wallets compatibles usa <strong>Arbitrum</strong> (~0.10–0.30 USD); para pagos en comercios internacionales <strong>TRC20</strong> (~1 USD) sigue siendo el estándar más aceptado.
+              </p>
+              <a href="/usdt/trc20-vs-arbitrum/" class="inline-block mt-3 text-xs font-semibold text-blue-700 hover:underline">
+                Ver comparativa TRC20 vs Arbitrum vs ERC20 →
+              </a>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+              <h2 class="text-sm font-bold text-slate-900">Pagar VPS, IA y suscripciones con USDT</h2>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Si necesitas pagar servidores, herramientas de IA o servicios SaaS sin bloqueos de tarjetas locales ni doble conversión, USDT permite liquidar pagos globales en menos de 2 minutos.
+              </p>
+              <a href="/usdt/pagar-online/" class="inline-block mt-3 text-xs font-semibold text-blue-700 hover:underline">
+                Ver guía para pagar servicios online con USDT →
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
 
       {props.cat.slug === 'okx' && (
         <div class="mt-6 p-6 rounded-2xl bg-slate-900 text-white border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -131,10 +315,10 @@ if (article) {
               Ir a OKX (-20%)
             </a>
             <a
-              href="/okx/download-app/"
+              href="/okx/apk/"
               class="px-4 py-2.5 rounded-xl border border-slate-600 hover:border-slate-400 text-white text-sm font-semibold transition-colors"
             >
-              Descargar App
+              Descargar App / APK
             </a>
           </div>
         </div>
@@ -157,6 +341,23 @@ if (article) {
           </a>
         ))}
       </div>
+
+      {props.cat.slug === 'usdt' && (
+        <section class="mt-12 max-w-4xl">
+          <h2 class="text-xl font-bold text-slate-900 mb-4">Preguntas frecuentes sobre USDT en Latinoamérica</h2>
+          <div class="space-y-3">
+            {usdtHubFaq.map((item) => (
+              <details class="group rounded-xl border border-slate-200 bg-slate-50/70 p-4 open:bg-white">
+                <summary class="cursor-pointer font-semibold text-sm text-slate-900 list-none flex items-center justify-between gap-3">
+                  <span>{item.q}</span>
+                  <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+                </summary>
+                <p class="mt-2.5 mb-0 text-sm text-slate-600 leading-relaxed">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   ) : (
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9">
@@ -228,6 +429,17 @@ if (article) {
                         ))}
                       </tbody>
                     </table>
+                  </div>
+                )}
+
+                {sec.contextualLinks && sec.contextualLinks.length > 0 && (
+                  <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                    <span class="font-semibold text-slate-800">Guías relacionadas:</span>
+                    {sec.contextualLinks.map((lnk) => (
+                      <a href={lnk.href} class="text-blue-700 hover:underline font-medium">
+                        {lnk.label}
+                      </a>
+                    ))}
                   </div>
                 )}
 

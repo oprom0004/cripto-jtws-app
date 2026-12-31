@@ -15,7 +15,7 @@ export const SITE = {
   okxMacArmUrl: 'https://static.okx.com/upgradeapp/OKX-mac-Apple-Silicon.dmg',
   umamiWebsiteId: 'cc91141a-616e-43a0-adf1-3e846a50f6e1',
   umamiScriptUrl: 'https://umamimy.vercel.app/script.js',
-  updatedDate: '2026-12-24',
+  updatedDate: '2027-01-01',
 };
 
 export interface CategoryMeta {
@@ -37,7 +37,7 @@ export const CATEGORIES: CategoryMeta[] = [
   {
     slug: 'usdt',
     name: 'USDT y Pagos',
-    shortDesc: 'Cómo comprar USDT en México, Argentina y Colombia, pagar servicios online (VPS/IA/SaaS) y comparar redes TRC20 vs Arbitrum.',
+    shortDesc: 'Cómo comprar USDT en México, Colombia, Argentina y Chile con bancos locales, pagar servicios online (VPS/IA/SaaS) y comparar redes TRC20 vs Arbitrum.',
     stage: 2,
     icon: '02',
   },

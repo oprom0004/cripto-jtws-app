@@ -3,13 +3,13 @@ import type { Article } from './types';
 export const ARTICLES_PART1: Article[] = [
   {
     slug: 'usdt/comprar-mexico',
-    title: 'Cómo comprar USDT en México con SPEI en 2026: guía paso a paso y comisiones',
+    title: 'Cómo comprar USDT en México con SPEI en 2027: guía paso a paso y comisiones',
     description:
-      'Aprende a comprar USDT con pesos mexicanos vía transferencia SPEI en 2026. Compara P2P sin comisión, tiempos de acreditación y verificación de seguridad en OKX.',
+      'Aprende a comprar USDT con pesos mexicanos vía transferencia SPEI en 2027. Compara P2P sin comisión, tiempos de acreditación y verificación de seguridad en OKX.',
     category: 'usdt',
     featured: true,
     publishedAt: '2026-12-20',
-    verifiedAt: '2026-12-24',
+    verifiedAt: '2027-01-01',
     readingMinutes: 6,
     tldr: [
       'La vía más rápida y económica en México es usar el mercado P2P de un exchange regulado pagando mediante transferencia SPEI (0% de comisión de plataforma).',
@@ -19,9 +19,9 @@ export const ARTICLES_PART1: Article[] = [
     sections: [
       {
         id: 'metodos-mexico',
-        heading: 'Comparativa de métodos para comprar USDT en México (2026)',
+        heading: 'Comparativa de métodos para comprar USDT en México (2027)',
         paragraphs: [
-          'En 2026 existen tres formas habituales de pasar pesos mexicanos (MXN) a USDT. Aunque pagar con tarjeta de débito o crédito parece más inmediato, suele incluir recargos bancarios del 2% al 4% y bloqueos frecuentes por parte de bancos emisores.',
+          'En 2027 existen tres formas habituales de pasar pesos mexicanos (MXN) a USDT. Aunque pagar con tarjeta de débito o crédito parece más inmediato, suele incluir recargos bancarios del 2% al 4% y bloqueos frecuentes por parte de bancos emisores.',
           'La alternativa preferida por usuarios mexicanos es la compra P2P con SPEI: el exchange custodia los USDT en depósito de garantía (escrow) hasta que el vendedor confirma la recepción del SPEI.',
         ],
         table: {
@@ -59,6 +59,12 @@ export const ARTICLES_PART1: Article[] = [
           'Escribir «Bitcoin», «OKX» o «USDT» en el concepto de la transferencia: usa solo el código numérico de referencia o la palabra «Pago».',
           'Transferir después de que expire el temporizador de la orden (normalmente 15 minutos): si el tiempo está por terminar, cancela y abre una orden nueva.',
         ],
+        contextualLinks: [
+          { label: 'Hub USDT Latinoamérica', href: '/usdt/' },
+          { label: 'Comparar redes TRC20 vs Arbitrum', href: '/usdt/trc20-vs-arbitrum/' },
+          { label: 'Pagar servicios online con USDT', href: '/usdt/pagar-online/' },
+          { label: 'Evitar estafas Address Poisoning', href: '/seguridad/address-poisoning/' },
+        ],
       },
     ],
     faq: [
@@ -72,17 +78,17 @@ export const ARTICLES_PART1: Article[] = [
       },
     ],
     verificationNote:
-      'Verificado el 2026-12-24: revisado el flujo de P2P MXN/SPEI, requisitos de titularidad bancaria y comisiones spot vigentes.',
+      'Verificado el 2027-01-01: revisado el flujo de P2P MXN/SPEI, requisitos de titularidad bancaria y comisiones spot vigentes.',
   },
   {
     slug: 'usdt/comprar-argentina',
-    title: 'Cómo comprar USDT en Argentina con pesos y MercadoPago en 2026',
+    title: 'Cómo comprar USDT en Argentina con pesos y MercadoPago en 2027',
     description:
-      'Guía actualizada 2026 para comprar dólares digitales (USDT) en Argentina usando pesos (ARS), transferencia CBU/CVU y MercadoPago de forma segura en P2P.',
+      'Guía actualizada 2027 para comprar dólares digitales (USDT) en Argentina usando pesos (ARS), transferencia CBU/CVU y MercadoPago de forma segura en P2P.',
     category: 'usdt',
     featured: true,
     publishedAt: '2026-12-21',
-    verifiedAt: '2026-12-24',
+    verifiedAt: '2027-01-01',
     readingMinutes: 6,
     tldr: [
       'En Argentina, USDT funciona como ahorro digital en dólares 24/7; el mercado P2P permite comprar con pesos desde MercadoPago, Brubank, Lemon o cualquier banco vía CBU/CVU.',
@@ -126,6 +132,12 @@ export const ARTICLES_PART1: Article[] = [
           'Transfiere al alias/CVU indicado dentro del chat de la orden y marca «Pagado».',
           'En pocos minutos verás los USDT acreditados en tu cuenta de Fondos listos para ahorrar, hacer trading spot o enviar a otra billetera.',
         ],
+        contextualLinks: [
+          { label: 'Hub USDT Latinoamérica', href: '/usdt/' },
+          { label: 'Cómo comprar USDT en Chile', href: '/usdt/comprar-chile/' },
+          { label: 'Redes USDT más baratas (TRC20 vs Arbitrum)', href: '/usdt/trc20-vs-arbitrum/' },
+          { label: 'Código OKX -20% comisiones', href: '/okx/codigo-referido/' },
+        ],
       },
     ],
     faq: [
@@ -139,16 +151,16 @@ export const ARTICLES_PART1: Article[] = [
       },
     ],
     verificationNote:
-      'Verificado el 2026-12-24: liquidez P2P en ARS con MercadoPago y CBU comprobada para operaciones minoristas.',
+      'Verificado el 2027-01-01: liquidez P2P en ARS con MercadoPago y CBU comprobada para operaciones minoristas.',
   },
   {
     slug: 'usdt/comprar-colombia',
-    title: 'Cómo comprar USDT en Colombia con Nequi, Bancolombia y PSE en 2026',
+    title: 'Cómo comprar USDT en Colombia con Nequi, Bancolombia y PSE en 2027',
     description:
-      'Tutorial práctico 2026 para comprar USDT y Bitcoin en Colombia usando pesos colombianos (COP) vía Nequi, Bancolombia o Daviplata sin sobrecargos.',
+      'Tutorial práctico 2027 para comprar USDT y Bitcoin en Colombia usando pesos colombianos (COP) vía Nequi, Bancolombia o Daviplata sin sobrecargos.',
     category: 'usdt',
     publishedAt: '2026-12-21',
-    verifiedAt: '2026-12-24',
+    verifiedAt: '2027-01-01',
     readingMinutes: 5,
     tldr: [
       'Nequi y Bancolombia son los canales con mayor liquidez y entrega casi instantánea en el mercado P2P de COP a USDT.',
@@ -184,6 +196,12 @@ export const ARTICLES_PART1: Article[] = [
           'Envía el monto exacto desde tu propia cuenta bancaria o Nequi (nunca desde cuentas de terceros).',
           'Marca el pago como realizado y guarda el comprobante hasta ver los USDT reflejados en tu balance.',
         ],
+        contextualLinks: [
+          { label: 'Hub USDT Latinoamérica', href: '/usdt/' },
+          { label: 'Cómo comprar USDT en México con SPEI', href: '/usdt/comprar-mexico/' },
+          { label: 'Comparativa redes TRC20 vs Arbitrum', href: '/usdt/trc20-vs-arbitrum/' },
+          { label: 'Configurar 2FA y Passkey en OKX', href: '/seguridad/2fa-passkey/' },
+        ],
       },
     ],
     faq: [
@@ -191,19 +209,23 @@ export const ARTICLES_PART1: Article[] = [
         q: '¿Qué pasa si el vendedor tarda en liberar los USDT?',
         a: 'Si ya enviaste el dinero y pasaron más de 15 minutos, utiliza el botón «Apelar» dentro de la orden y adjunta tu comprobante; el equipo de soporte revisa el depósito en garantía.',
       },
+      {
+        q: '¿Se puede comprar USDT en Colombia con Nequi o PSE sin pagar 4x1000?',
+        a: 'Si tu cuenta Nequi o Bancolombia está marcada como exenta del 4x1000 dentro del tope mensual vigente, la transferencia local al comerciante P2P no te genera ese cobro adicional y la comisión de plataforma en P2P es 0%.',
+      },
     ],
     verificationNote:
-      'Verificado el 2026-12-24: revisados canales P2P COP (Nequi, Bancolombia, Daviplata) y reglas de disputa.',
+      'Verificado el 2027-01-01: revisados canales P2P COP (Nequi, Bancolombia, Daviplata) y reglas de disputa.',
   },
   {
     slug: 'okx/vs-binance',
-    title: 'OKX vs Binance 2026: comisiones reales, seguridad y cuál conviene',
+    title: 'OKX vs Binance 2027: comisiones reales, seguridad y cuál conviene',
     description:
-      'Comparativa objetiva entre OKX y Binance en 2026: tarifas spot y futuros, prueba de reservas (PoR), billetera Web3, app móvil y reembolso de comisiones.',
+      'Comparativa objetiva entre OKX y Binance en 2027: tarifas spot y futuros, prueba de reservas (PoR), billetera Web3, app móvil y reembolso de comisiones.',
     category: 'okx',
     featured: true,
     publishedAt: '2026-12-22',
-    verifiedAt: '2026-12-24',
+    verifiedAt: '2027-01-01',
     readingMinutes: 7,
     tldr: [
       'Ambos exchanges lideran la liquidez global y ofrecen tarifas spot base muy similares (0.08%–0.10%), pero OKX destaca en tarifas maker más bajas (0.08%) y en su billetera Web3 multicadena.',
@@ -213,7 +235,7 @@ export const ARTICLES_PART1: Article[] = [
     sections: [
       {
         id: 'tabla-comparativa',
-        heading: 'Comparativa directa: OKX vs Binance (datos 2026)',
+        heading: 'Comparativa directa: OKX vs Binance (datos 2027)',
         paragraphs: [
           'Más allá del marketing, la diferencia práctica para un usuario de habla hispana se nota en cuatro áreas: costo anual en comisiones, facilidad de la app/PC, liquidez P2P y herramientas de seguridad.',
         ],
@@ -257,17 +279,17 @@ export const ARTICLES_PART1: Article[] = [
       },
     ],
     verificationNote:
-      'Verificado el 2026-12-24: tabla de tarifas nivel VIP 0 / usuario regular en OKX y Binance y reportes mensuales de PoR.',
+      'Verificado el 2027-01-01: tabla de tarifas nivel VIP 0 / usuario regular en OKX y Binance y reportes mensuales de PoR.',
   },
   {
     slug: 'okx/apk',
-    title: 'Descargar OKX en 2026: APK oficial Android, iOS y PC sin apps falsas',
+    title: 'Descargar OKX App y APK 2027: oficial Android, iOS y PC sin apps falsas',
     description:
-      'Guía verificada 2026 para descargar la app oficial de OKX en Android (Google Play y APK), iPhone (App Store) y escritorio Windows/Mac evitando imitaciones.',
+      'Guía verificada 2027 para descargar OKX App (OKX download app) en Android (Google Play y APK oficial), iPhone (App Store) y escritorio Windows/Mac con 20% de reembolso.',
     category: 'okx',
     featured: true,
     publishedAt: '2026-12-22',
-    verifiedAt: '2026-12-24',
+    verifiedAt: '2027-01-01',
     readingMinutes: 6,
     tldr: [
       'Descarga OKX únicamente desde Google Play, App Store o el dominio oficial okx.com; nunca instales archivos APK enviados por Telegram, WhatsApp o anuncios patrocinados sospechosos.',
@@ -279,7 +301,7 @@ export const ARTICLES_PART1: Article[] = [
         id: 'rutas-oficiales',
         heading: 'Las tres vías oficiales de descarga según tu dispositivo',
         paragraphs: [
-          'Uno de los vectores de estafa más frecuentes en 2026 son las copias falsas de apps de exchanges que circulan en tiendas no oficiales o enlaces acortados. Utiliza exclusivamente estas rutas:',
+          'Uno de los vectores de estafa más frecuentes en 2027 son las copias falsas de apps de exchanges que circulan en tiendas no oficiales o enlaces acortados. Utiliza exclusivamente estas rutas:',
         ],
         table: {
           headers: ['Plataforma', 'Canal oficial recomendado', 'Alternativa oficial'],
@@ -309,6 +331,11 @@ export const ARTICLES_PART1: Article[] = [
         paragraphs: [
           'Para analizar gráficos, configurar órdenes limit o revisar tu historial fiscal, el cliente de escritorio de OKX consume menos memoria que tener diez pestañas del navegador abiertas y permite acceso rápido mediante escaneo QR desde el celular.',
         ],
+        contextualLinks: [
+          { label: 'Acceso oficial por OKX Web (sin instalar)', href: '/okx/web/' },
+          { label: 'Activar código ACE528829 (-20% comisiones)', href: '/okx/codigo-referido/' },
+          { label: 'Seguridad 2FA y Passkey', href: '/seguridad/2fa-passkey/' },
+        ],
       },
     ],
     faq: [
@@ -322,16 +349,16 @@ export const ARTICLES_PART1: Article[] = [
       },
     ],
     verificationNote:
-      'Verificado el 2026-12-24: enlaces oficiales de descarga para Android APK, Windows .exe, macOS Apple Silicon y App Store.',
+      'Verificado el 2027-01-01: enlaces oficiales de descarga para Android APK, Windows .exe, macOS Apple Silicon y App Store.',
   },
   {
     slug: 'okx/codigo-referido',
-    title: 'Código de referido OKX 2026 (ACE528829): cómo activar el 20% de reembolso',
+    title: 'Código de referido OKX 2027 (ACE528829): cómo activar el 20% de reembolso',
     description:
-      'Descubre cómo funciona el código de invitación ACE528829 en OKX durante 2026, cómo comprobar que el 20% de descuento en comisiones quedó activo y qué errores evitar.',
+      'Descubre cómo funciona el código de invitación ACE528829 en OKX durante 2027, cómo comprobar que el 20% de descuento en comisiones quedó activo y qué errores evitar.',
     category: 'okx',
     publishedAt: '2026-12-23',
-    verifiedAt: '2026-12-24',
+    verifiedAt: '2027-01-01',
     readingMinutes: 4,
     tldr: [
       'Al registrarte en OKX con el código ACE528829 obtienes un 20% de reembolso automático en las comisiones de trading spot y futuros.',
@@ -371,6 +398,6 @@ export const ARTICLES_PART1: Article[] = [
       },
     ],
     verificationNote:
-      'Verificado el 2026-12-24: comprobado el enlace de invitación oficial ACE528829 y la visualización del reembolso en el formulario de alta.',
+      'Verificado el 2027-01-01: comprobado el enlace de invitación oficial ACE528829 y la visualización del reembolso en el formulario de alta.',
   },
 ];

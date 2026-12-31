@@ -13,6 +13,10 @@ export interface ArticleSection {
     title: string;
     body: string;
   };
+  contextualLinks?: {
+    label: string;
+    href: string;
+  }[];
 }
 
 export interface ArticleFaq {

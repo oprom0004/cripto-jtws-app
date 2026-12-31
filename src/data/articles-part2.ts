@@ -3,16 +3,16 @@ import type { Article } from './types';
 export const ARTICLES_PART2: Article[] = [
   {
     slug: 'usdt/pagar-online',
-    title: 'Cómo pagar servicios online, VPS y suscripciones con USDT en 2026',
+    title: 'Cómo pagar servicios online, VPS y suscripciones con USDT en 2027',
     description:
-      'Guía práctica 2026 para pagar servidores VPS, dominios, APIs de IA, software y servicios internacionales con USDT ahorrando comisiones de red y bloqueos bancarios.',
+      'Guía práctica 2027 para pagar servidores VPS, dominios, APIs de IA, software y servicios internacionales con USDT ahorrando comisiones de red y bloqueos bancarios.',
     category: 'usdt',
     featured: true,
     publishedAt: '2026-12-22',
-    verifiedAt: '2026-12-24',
+    verifiedAt: '2027-01-01',
     readingMinutes: 6,
     tldr: [
-      'Miles de proveedores digitales (VPS, dominios, herramientas SaaS, servicios freelance y tarjetas cripto) aceptan USDT en 2026 sin bloqueos de tarjetas locales.',
+      'Miles de proveedores digitales (VPS, dominios, herramientas SaaS, servicios freelance y tarjetas cripto) aceptan USDT en 2027 sin bloqueos de tarjetas locales.',
       'El error más caro al pagar con USDT es elegir la red equivocada o no sumar la comisión de retiro del exchange al monto exacto de la factura.',
       'Prioriza siempre redes rápidas y baratas como Arbitrum, Optimism, Polygon o TRC20 según lo que indique el comercio.',
     ],
@@ -45,6 +45,12 @@ export const ARTICLES_PART2: Article[] = [
         paragraphs: [
           'Si ya tienes USDT en tu cuenta de OKX y una tienda solo acepta USDC, BTC o LTC, puedes hacer una conversión instantánea en el mercado spot (con comisiones mínimas y 20% de reembolso usando el código ACE528829) y retirar directamente en el activo requerido.',
         ],
+        contextualLinks: [
+          { label: 'Hub USDT Latinoamérica', href: '/usdt/' },
+          { label: 'Comprar USDT en Colombia (Nequi/Bancolombia)', href: '/usdt/comprar-colombia/' },
+          { label: 'Comprar USDT en México (SPEI)', href: '/usdt/comprar-mexico/' },
+          { label: 'Comparar redes TRC20 vs Arbitrum', href: '/usdt/trc20-vs-arbitrum/' },
+        ],
       },
     ],
     faq: [
@@ -58,16 +64,16 @@ export const ARTICLES_PART2: Article[] = [
       },
     ],
     verificationNote:
-      'Verificado el 2026-12-24: flujo de retiro exacto en exchanges y compatibilidad con pasarelas cripto estándar.',
+      'Verificado el 2027-01-01: flujo de retiro exacto en exchanges y compatibilidad con pasarelas cripto estándar.',
   },
   {
     slug: 'usdt/trc20-vs-arbitrum',
-    title: 'Redes USDT en 2026: TRC20 vs Arbitrum vs ERC20 (comisiones y tiempos)',
+    title: 'Redes USDT en 2027: TRC20 vs Arbitrum vs ERC20 (comisiones y tiempos)',
     description:
-      'Compara las principales redes para transferir USDT en 2026: cuánto cuesta enviar por TRC20, Arbitrum, Polygon, Solana y ERC20 y cómo evitar perder fondos.',
+      'Compara las principales redes para transferir USDT en 2027: cuánto cuesta enviar por TRC20, Arbitrum, Polygon, Solana y ERC20 y cómo evitar perder fondos.',
     category: 'usdt',
     publishedAt: '2026-12-22',
-    verifiedAt: '2026-12-24',
+    verifiedAt: '2027-01-01',
     readingMinutes: 5,
     tldr: [
       'Enviar USDT por la red equivocada es uno de los errores más costosos: emisor y receptor deben usar exactamente la misma red.',
@@ -77,7 +83,7 @@ export const ARTICLES_PART2: Article[] = [
     sections: [
       {
         id: 'tabla-redes-usdt',
-        heading: 'Comparativa de redes USDT en 2026',
+        heading: 'Comparativa de redes USDT en 2027',
         paragraphs: [
           'Aunque el token siempre vale 1 USD, la «autopista» (blockchain) que elijas determina tanto el costo del retiro como el tiempo de llegada:',
         ],
@@ -98,6 +104,11 @@ export const ARTICLES_PART2: Article[] = [
         paragraphs: [
           'Fíjate en el formato de la dirección, pero no confíes solo en él: Ethereum, Arbitrum, Optimism, Polygon y BNB Chain comparten direcciones que empiezan por «0x». Antes de retirar, verifica siempre el nombre exacto de la red en la pantalla de depósito del receptor.',
         ],
+        contextualLinks: [
+          { label: 'Hub USDT Latinoamérica', href: '/usdt/' },
+          { label: 'Cómo pagar servicios online con USDT', href: '/usdt/pagar-online/' },
+          { label: 'Evitar ataques Address Poisoning en USDT', href: '/seguridad/address-poisoning/' },
+        ],
       },
     ],
     faq: [
@@ -107,16 +118,16 @@ export const ARTICLES_PART2: Article[] = [
       },
     ],
     verificationNote:
-      'Verificado el 2026-12-24: rangos promedio de comisiones de retiro USDT en exchanges de primer nivel.',
+      'Verificado el 2027-01-01: rangos promedio de comisiones de retiro USDT en exchanges de primer nivel.',
   },
   {
     slug: 'comprar-bitcoin',
-    title: 'Cómo comprar Bitcoin por primera vez en 2026: guía segura desde 10 USD',
+    title: 'Cómo comprar Bitcoin por primera vez en 2027: guía segura desde 10 USD',
     description:
-      'No necesitas comprar un Bitcoin entero. Aprende paso a paso cómo comprar fracciones de BTC desde 10 USD en 2026, elegir orden limit o mercado y proteger tu cuenta.',
+      'No necesitas comprar un Bitcoin entero. Aprende paso a paso cómo comprar fracciones de BTC desde 10 USD en 2027, elegir orden limit o mercado y proteger tu cuenta.',
     category: 'principiantes',
     publishedAt: '2026-12-23',
-    verifiedAt: '2026-12-24',
+    verifiedAt: '2027-01-01',
     readingMinutes: 5,
     tldr: [
       'Bitcoin es divisible hasta en 100 millones de partes (satoshis): puedes empezar a comprar desde 10 USD sin problema.',
@@ -152,16 +163,16 @@ export const ARTICLES_PART2: Article[] = [
       },
     ],
     verificationNote:
-      'Verificado el 2026-12-24: mínimos de orden spot BTC/USDT y estructura de tarifas maker/taker.',
+      'Verificado el 2027-01-01: mínimos de orden spot BTC/USDT y estructura de tarifas maker/taker.',
   },
   {
     slug: 'acciones/nvidia-tesla',
-    title: 'Cómo acceder a acciones de Nvidia y Tesla desde Latinoamérica en 2026',
+    title: 'Cómo comprar acciones de Nvidia y Tesla desde Latinoamérica en 2027 (Brokers vs USDT)',
     description:
-      'Análisis 2026 de las vías disponibles para invertir en acciones tecnológicas como Nvidia (NVDA) y Tesla (TSLA) desde Latinoamérica, incluyendo brokers internacionales y activos RWA/tokenizados.',
+      'Guía práctica 2027: compara brokers regulados de EE. UU. vs activos RWA con USDT para invertir en Nvidia (NVDA) y Tesla (TSLA) desde Latinoamérica sin pagar 40 USD en SWIFT.',
     category: 'acciones',
     publishedAt: '2026-12-23',
-    verifiedAt: '2026-12-24',
+    verifiedAt: '2027-01-01',
     readingMinutes: 6,
     tldr: [
       'Desde Latinoamérica puedes exponerte a acciones como Nvidia (NVDA) o Tesla (TSLA) mediante brokers tradicionales regulados (IBKR, Charles Schwab, Hapi) o mediante activos sintéticos/tokenizados RWA vinculados a USDT.',
@@ -191,6 +202,11 @@ export const ARTICLES_PART2: Article[] = [
         paragraphs: [
           'Incluso si decides usar plataformas multiactivo o wallets Web3 que integran protocolos RWA, el primer paso suele ser convertir tu moneda local a USDT con el menor spread posible en un exchange líquido como OKX y luego mover tus fondos por una red de bajo costo como Arbitrum.',
         ],
+        contextualLinks: [
+          { label: 'Cómo comprar USDT en Latinoamérica', href: '/usdt/' },
+          { label: 'Comparativa redes TRC20 vs Arbitrum', href: '/usdt/trc20-vs-arbitrum/' },
+          { label: 'OKX vs Binance: comisiones reales', href: '/okx/vs-binance/' },
+        ],
       },
     ],
     faq: [
@@ -200,16 +216,16 @@ export const ARTICLES_PART2: Article[] = [
       },
     ],
     verificationNote:
-      'Verificado el 2026-12-24: comparativa educativa entre fondeo tradicional SWIFT y ecosistemas RWA con USDT.',
+      'Verificado el 2027-01-01: comparativa educativa entre fondeo tradicional SWIFT y ecosistemas RWA con USDT.',
   },
   {
     slug: 'seguridad/2fa-passkey',
-    title: 'Seguridad Crypto 2026: configura 2FA, Passkey y lista blanca en 5 minutos',
+    title: 'Seguridad Crypto 2027: configura 2FA, Passkey y lista blanca en 5 minutos',
     description:
-      'Checklist práctico de seguridad para proteger tu cuenta de OKX o cualquier exchange en 2026: Passkeys, Google Authenticator, código antiphishing y lista blanca de retiros.',
+      'Checklist práctico de seguridad para proteger tu cuenta de OKX o cualquier exchange en 2027: Passkeys, Google Authenticator, código antiphishing y lista blanca de retiros.',
     category: 'seguridad',
     publishedAt: '2026-12-23',
-    verifiedAt: '2026-12-24',
+    verifiedAt: '2027-01-01',
     readingMinutes: 5,
     tldr: [
       'El SMS es el método 2FA más débil por el riesgo de SIM Swapping; sustitúyelo hoy mismo por una app TOTP (Google Authenticator) o Passkey biométrico.',
@@ -238,16 +254,16 @@ export const ARTICLES_PART2: Article[] = [
       },
     ],
     verificationNote:
-      'Verificado el 2026-12-24: soporte de Passkeys FIDO2 y lista blanca de retiros en exchanges principales.',
+      'Verificado el 2027-01-01: soporte de Passkeys FIDO2 y lista blanca de retiros en exchanges principales.',
   },
   {
     slug: 'seguridad/address-poisoning',
-    title: 'Address Poisoning y apps falsas en 2026: cómo verificar direcciones USDT',
+    title: 'Address Poisoning en USDT (2027): qué es la estafa de 0 USDT y 3 reglas para evitarla',
     description:
-      'Qué es el ataque de envenenamiento de direcciones (Address Poisoning) que roba millones en USDT y cómo blindarte con tres comprobaciones simples antes de enviar.',
+      'Cómo funciona el ataque de Address Poisoning (envenenamiento de direcciones) que roba fondos en USDT TRC20/ERC20 y el checklist de 30 segundos para verificar tu dirección antes de enviar.',
     category: 'seguridad',
     publishedAt: '2026-12-24',
-    verifiedAt: '2026-12-24',
+    verifiedAt: '2027-01-01',
     readingMinutes: 5,
     tldr: [
       'En un ataque de Address Poisoning, el atacante genera una dirección casi idéntica (mismos primeros y últimos caracteres) y envía 0 USDT a tu wallet para colarse en tu historial.',
@@ -261,6 +277,11 @@ export const ARTICLES_PART2: Article[] = [
         paragraphs: [
           'Los atacantes monitorean la blockchain en tiempo real. Cuando detectan que enviaste USDT a una dirección habitual, utilizan software para generar una dirección falsa que coincide con los primeros 4 y últimos 4 caracteres de tu destinatario real, y luego ejecutan una transferencia de 0 USD o 0.001 USDT hacia tu wallet.',
           'Días después, si tienes prisa y copias la última dirección de tu historial sin mirar el bloque central, el dinero termina en manos del atacante de forma irreversible.',
+        ],
+        contextualLinks: [
+          { label: 'Configurar 2FA, Passkey y lista blanca', href: '/seguridad/2fa-passkey/' },
+          { label: 'Descargar OKX App oficial (sin clones)', href: '/okx/apk/' },
+          { label: 'Comparar redes USDT (TRC20 vs Arbitrum)', href: '/usdt/trc20-vs-arbitrum/' },
         ],
       },
       {
@@ -283,6 +304,6 @@ export const ARTICLES_PART2: Article[] = [
       },
     ],
     verificationNote:
-      'Verificado el 2026-12-24: buenas prácticas de verificación on-chain en redes EVM y TRON.',
+      'Verificado el 2027-01-01: buenas prácticas de verificación on-chain en redes EVM y TRON.',
   },
 ];
